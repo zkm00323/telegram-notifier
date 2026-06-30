@@ -1,0 +1,11 @@
+{
+  "name": "telegram-notifier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "dev": "node src/index.js",
+    "start": "node src/index.js"
+  }
+}
