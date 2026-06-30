@@ -98,3 +98,9 @@ Telegram Bot 的 token，從 BotFather 取得。
 ```bash
 npm test
 ```
+
+如果你是在 `cmd.exe` 測試遠端服務，可直接用這一行：
+
+```cmd
+curl.exe -X POST "https://zkm00323-telegram-notifier.zeabur.app/notify" -H "Content-Type: application/json" -d "{\"project\":\"llm-gateway\",\"level\":\"error\",\"message\":\"Relay A timeout\"}"
+```
