@@ -49,7 +49,8 @@ function createNotifierHandler({ sendTelegramMessage }) {
       sendJson(res, 200, { ok: true });
     } catch (cause) {
       // Telegram 回的錯誤說明(例如 401 Unauthorized、400 chat not found);不含金鑰
-      console.error('telegram_send_failed', String((cause && (cause.detail || cause.message)) || cause).slice(0, 500));
+      const net = cause && cause.cause ? `${cause.cause.code || ''} ${cause.cause.message || ''}` : '';
+      console.error('telegram_send_failed', String((cause && (cause.detail || cause.message)) || cause).slice(0, 500), net.slice(0, 300));
       sendJson(res, 500, { ok: false, error: 'telegram_send_failed' });
     }
   };
