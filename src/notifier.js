@@ -48,6 +48,8 @@ function createNotifierHandler({ sendTelegramMessage }) {
       await sendTelegramMessage(text, req.body);
       sendJson(res, 200, { ok: true });
     } catch (cause) {
+      // Telegram 回的錯誤說明(例如 401 Unauthorized、400 chat not found);不含金鑰
+      console.error('telegram_send_failed', String((cause && (cause.detail || cause.message)) || cause).slice(0, 500));
       sendJson(res, 500, { ok: false, error: 'telegram_send_failed' });
     }
   };
